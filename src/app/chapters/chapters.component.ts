@@ -1,11 +1,16 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
+  OnDestroy,
   Inject,
   PLATFORM_ID,
   HostListener,
   ElementRef,
-  ViewChild,
+  ViewChildren,
+  QueryList,
+  Injector,
+  afterNextRender,
 } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { environment as buildEnvironment } from '../environment-loader';
@@ -25,6 +30,7 @@ import { SandhiReaderComponent } from '../sandhi-reader/sandhi-reader.component'
 type ReadingMode = 'english' | 'sanskrit' | 'sanskrit-sandhi';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-chapters',
   templateUrl: './chapters.component.html',
   styleUrls: ['./chapters.component.css'],
@@ -38,8 +44,9 @@ type ReadingMode = 'english' | 'sanskrit' | 'sanskrit-sandhi';
   ],
   standalone: true,
 })
-export class ChaptersComponent implements OnInit {
-  @ViewChild('versionPopup') versionPopup?: ElementRef<HTMLDetailsElement>;
+export class ChaptersComponent implements OnInit, OnDestroy {
+  @ViewChildren('toolbarDisclosure')
+  toolbarDisclosures!: QueryList<ElementRef<HTMLDetailsElement>>;
   readonly buildInfo = buildEnvironment;
   chapterId: number = 0;
   chapters: any[] = [];
@@ -49,6 +56,11 @@ export class ChaptersComponent implements OnInit {
   showSlokaView: boolean = false;
   slokaTitle: string = '';
   slokaCount: number = 0;
+  verseNumbers: number[] = [];
+  jumpVerse: number | null = null;
+  jumpUnavailable = false;
+  showBackToTop = false;
+  private jumpTracking?: AbortController;
   windowWidth: number = 0;
   slokaId: number = 0;
   readingMode: ReadingMode = 'english';
@@ -59,7 +71,6 @@ export class ChaptersComponent implements OnInit {
   showReferences: boolean = false;
   references: string[] = environment.references;
   isDropdownOpen: boolean = false;
-  showSearchModal = false;
   showHelpAndReferences = false;
   isAppDropdownOpen = false;
   chapterDropdownOpen: { [chapterId: number]: boolean } = {};
@@ -80,6 +91,7 @@ export class ChaptersComponent implements OnInit {
     private apiService: ApiService,
     private cookieService: CookieService,
     private logger: LoggerService,
+    private injector: Injector,
     @Inject(PLATFORM_ID) private platformId: Object,
   ) {}
 
@@ -99,6 +111,10 @@ export class ChaptersComponent implements OnInit {
     }
     this.setChapterName(this.chapters[this.chapterId]);
     this.showReferences = false;
+  }
+
+  ngOnDestroy(): void {
+    this.jumpTracking?.abort();
   }
 
   private setChapterName(chapter: any): void {
@@ -130,22 +146,38 @@ export class ChaptersComponent implements OnInit {
 
   private adjustChapterView(width: number): void {
     this.showChapterView = width >= 768; // Show chapter view on desktop/tablets, hide on mobile
+    if (this.showChapterView) this.isChapterMenuOpen = false;
   }
 
-  toggleMenu(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      if (this.windowWidth < 768) {
-        this.isChapterMenuOpen = !this.isChapterMenuOpen;
-        this.updateBodyOverlayClass();
-      }
+  toggleMenu(navigation: HTMLElement): void {
+    if (this.showChapterView) return;
+
+    this.isChapterMenuOpen = !this.isChapterMenuOpen;
+    this.updateBodyOverlayClass();
+    if (this.isChapterMenuOpen) {
+      afterNextRender(
+        () => {
+          if (this.isChapterMenuOpen) {
+            navigation
+              .querySelector<HTMLButtonElement>('[aria-current="true"]')
+              ?.focus();
+          }
+        },
+        { injector: this.injector },
+      );
     }
   }
 
   showSlokas(chapter: any): void {
+    this.jumpTracking?.abort();
     this.chapterId = chapter.id;
     this.cookieService.set('currentChapter', this.chapterId.toString(), 30);
     this.chapterName = this.showSanskrit ? chapter.sanskrit : chapter.english;
     this.slokaCount = chapter.slokaCount;
+    this.verseNumbers = Array.from({ length: this.slokaCount }, (_, index) => index + 1);
+    this.jumpVerse = null;
+    this.jumpUnavailable = false;
+    this.showBackToTop = false;
     this.showSlokaView = false;
     if (this.showSandhi && !this.isSandhiAvailable) {
       this.readingMode = 'sanskrit';
@@ -210,7 +242,60 @@ export class ChaptersComponent implements OnInit {
     this.showSlokaView = false;
   }
 
+  jumpToVerse(reader: HTMLElement): void {
+    if (this.jumpVerse === null) return;
+
+    this.jumpTracking?.abort();
+    const target = reader.querySelector<HTMLElement>(
+      `[data-verse~="${this.jumpVerse}"]`,
+    );
+    this.jumpUnavailable = !target;
+    if (target) {
+      this.showBackToTop = true;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+      this.keepJumpTargetVisible(reader, target);
+    }
+  }
+
+  private keepJumpTargetVisible(reader: HTMLElement, target: HTMLElement): void {
+    if (typeof ResizeObserver === 'undefined') return;
+
+    // Verses loaded around the destination can change its position after the jump.
+    const tracking = new AbortController();
+    this.jumpTracking = tracking;
+    const observer = new ResizeObserver(() => {
+      const bounds = target.getBoundingClientRect();
+      const toolbarHeight = parseFloat(getComputedStyle(target).scrollMarginBlockStart);
+      if (bounds.top < toolbarHeight - 1 || bounds.bottom > window.innerHeight) {
+        target.scrollIntoView({ block: 'start' });
+      }
+    });
+    observer.observe(reader);
+
+    const timeout = setTimeout(() => tracking.abort(), 2000);
+    tracking.signal.addEventListener('abort', () => {
+      observer.disconnect();
+      clearTimeout(timeout);
+    }, { once: true });
+    for (const event of ['wheel', 'pointerdown', 'touchstart', 'keydown']) {
+      window.addEventListener(event, () => tracking.abort(), {
+        passive: true,
+        signal: tracking.signal,
+      });
+    }
+  }
+
+  backToTop(picker: HTMLSelectElement): void {
+    this.jumpTracking?.abort();
+    this.showBackToTop = false;
+    picker.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+
   onReadingModeChange(mode: ReadingMode): void {
+    this.jumpTracking?.abort();
+    this.jumpUnavailable = false;
     const wasSanskrit = this.showSanskrit;
     this.readingMode = mode;
     if (wasSanskrit !== this.showSanskrit) {
@@ -243,6 +328,13 @@ export class ChaptersComponent implements OnInit {
   hideChapterOverlay(): void {
     this.isChapterMenuOpen = false;
     this.updateBodyOverlayClass();
+  }
+
+  closeChapterMenu(toggle: HTMLButtonElement): void {
+    if (!this.isChapterMenuOpen) return;
+
+    this.hideChapterOverlay();
+    toggle.focus();
   }
 
   increaseFontSize(): void {
@@ -280,10 +372,11 @@ export class ChaptersComponent implements OnInit {
       this.hideChapterOverlay();
     }
 
-    const versionPopup = this.versionPopup?.nativeElement;
-    if (versionPopup?.open && !versionPopup.contains(target)) {
-      versionPopup.open = false;
-    }
+    this.toolbarDisclosures.forEach(({ nativeElement: disclosure }) => {
+      if (disclosure.open && !disclosure.contains(target)) {
+        disclosure.open = false;
+      }
+    });
 
     // Close the chapter dropdown if the click is outside
     if (!target.closest('.dropdown')) {
@@ -295,12 +388,8 @@ export class ChaptersComponent implements OnInit {
     }
   }
 
-  openSearchModal() {
-    this.showSearchModal = true;
-  }
-
-  closeSearchModal() {
-    this.showSearchModal = false;
+  onSearchDialogClick(event: MouseEvent, dialog: HTMLDialogElement): void {
+    if (event.target === dialog) dialog.close();
   }
 
   openHelpAndReferences() {
@@ -312,9 +401,15 @@ export class ChaptersComponent implements OnInit {
   }
 
   @HostListener('document:keydown.escape', ['$event'])
-  onEscape(event: KeyboardEvent) {
-    if (this.showSearchModal) {
-      this.closeSearchModal();
+  onEscape(event: Event) {
+    const disclosure = this.toolbarDisclosures.find(
+      ({ nativeElement }) => nativeElement.open,
+    )?.nativeElement;
+    if (disclosure) {
+      disclosure.open = false;
+      if (disclosure.contains(event.target as Node)) {
+        disclosure.querySelector('summary')?.focus();
+      }
     }
   }
 

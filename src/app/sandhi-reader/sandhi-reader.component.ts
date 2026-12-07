@@ -1,15 +1,20 @@
-import { Component, Input, OnChanges, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnChanges, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { SandhiPassage, SandhiVerse } from '../models/sandhi-chapter.model';
+import { VerseActionsComponent } from '../verse-actions/verse-actions.component';
 import { ApiService } from '../services/api.service';
 
 interface SandhiRow extends SandhiPassage {
   label: string;
+  verses?: number[];
+  verseNumbers?: string;
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-sandhi-reader',
   standalone: true,
+  imports: [VerseActionsComponent],
   templateUrl: './sandhi-reader.component.html',
   styleUrls: ['./sandhi-reader.component.css'],
 })
@@ -47,6 +52,7 @@ export class SandhiReaderComponent implements OnChanges, OnDestroy {
           ...slokas.map((verse) => ({
             ...verse,
             label: this.verseLabel(verse),
+            verseNumbers: verse.verses.join(' '),
           })),
           ...(closing?.sloka?.trim()
             ? [{ ...closing, label: 'पुष्पिका' }]

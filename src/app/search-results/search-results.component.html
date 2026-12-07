@@ -1,14 +1,17 @@
-<h2 class="search-results-title">Search Slokas</h2>
-<div class="search-bar">
+<h2 id="search-title" class="search-results-title">Search Slokas</h2>
+<form class="search-bar" (ngSubmit)="onSearch()">
   <input
     type="text"
     [(ngModel)]="searchTerm"
+    name="searchTerm"
+    aria-label="Search slokas"
     placeholder="Search slokas..."
     class="search-input"
     autofocus
   />
   <select
     [(ngModel)]="searchLang"
+    name="searchLanguage"
     class="search-lang-dropdown"
     aria-label="Select language"
   >
@@ -17,22 +20,25 @@
   </select>
   <select
     [(ngModel)]="topRecords"
+    name="resultLimit"
     class="search-top-dropdown"
     aria-label="Select number of results"
   >
     <option [value]="10">Top 10</option>
     <option [value]="20">Top 20</option>
   </select>
-  <button type="button" (click)="onSearch()">Search</button>
+  <button type="submit" [disabled]="loading">Search</button>
   <button
     *ngIf="searchTerm"
+    type="button"
     (click)="onClearSearch()"
-    title="Clear"
+    aria-label="Clear search"
     class="clear-btn"
+    [disabled]="loading"
   >
     ✕
   </button>
-</div>
+</form>
 <p class="search-note">
   <em *ngIf="searchLang === 'english'">
     Note: A phonetic search will be performed and the results will include similar sounding words also.
@@ -41,7 +47,8 @@
     Note: A exact match of your search term will be performed for Sanskrit.
   </em>
 </p>
-<div *ngIf="loading" class="loading">Loading...</div>
+<div *ngIf="loading" class="loading" role="status">Searching…</div>
+<p *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
 <div *ngIf="results.length" class="search-results-list">
   <h4 class="search-results-count">{{ results.length }} slokas returned</h4>
   <div *ngFor="let result of results" class="search-result-item">
@@ -63,6 +70,6 @@
     </div>
   </div>
 </div>
-<div *ngIf="!loading && searched && !results.length" class="no-results">
+<div *ngIf="!loading && searched && !errorMessage && !results.length" class="no-results">
   No results found.
 </div>

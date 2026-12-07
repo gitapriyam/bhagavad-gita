@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { environment } from '../environment-loader';
 import { CommonModule } from '@angular/common';
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-footer',
   imports: [CommonModule],
   templateUrl: './footer.component.html',

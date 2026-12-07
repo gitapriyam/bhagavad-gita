@@ -1,0 +1,53 @@
+<div class="verse-actions" role="group" [attr.aria-label]="'Verse ' + verseNumber + ' controls'" lang="en">
+  @if (showVerseNumber) {
+    <span class="verse-number">Verse {{ verseNumber }}</span>
+  }
+  <button
+    type="button"
+    [attr.aria-expanded]="showAudio"
+    [disabled]="sloka === null"
+    (click)="toggleAudio()"
+  >Listen</button>
+  <button
+    type="button"
+    [attr.aria-expanded]="showMeaning"
+    [disabled]="sloka === null"
+    (click)="toggleMeaning()"
+  >Meaning</button>
+</div>
+
+<div class="verse-audio" [hidden]="!showAudio">
+  <audio
+    #player
+    controls
+    preload="none"
+    [hidden]="!resources?.audio_url"
+    [attr.aria-label]="'Verse ' + verseNumber + ' audio'"
+    (play)="onPlay(player)"
+    (error)="onAudioError(player)"
+  ></audio>
+  @if (showAudio && !loading && !loadFailed && !resources?.audio_url) {
+    <p class="verse-status" lang="en">Audio is unavailable for this verse.</p>
+  }
+  @if (audioMessage) {
+    <p class="verse-status" role="status" lang="en">{{ audioMessage }}</p>
+  }
+</div>
+
+@if (showMeaning && !loading && !loadFailed) {
+  <div class="verse-meaning" lang="en">
+    @if (resources?.meaning?.trim(); as meaning) {
+      <p>{{ meaning }}</p>
+    } @else {
+      <p class="verse-status">Meaning is unavailable for this verse.</p>
+    }
+  </div>
+}
+
+@if (showAudio || showMeaning) {
+  @if (loading) {
+    <p class="verse-status" role="status" lang="en">Loading verse resources…</p>
+  } @else if (loadFailed) {
+    <p class="verse-status" role="status" lang="en">Couldn’t load verse resources. Close and reopen a control to retry.</p>
+  }
+}

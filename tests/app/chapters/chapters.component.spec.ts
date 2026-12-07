@@ -1,3 +1,4 @@
+import { provideZoneChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   HttpClientTestingModule,
@@ -10,11 +11,13 @@ describe('ChaptersComponent', () => {
   let fixture: ComponentFixture<ChaptersComponent>;
   let http: HttpTestingController;
   let page: HTMLElement;
+  let scrollTo: jest.SpyInstance;
 
   beforeEach(async () => {
+    scrollTo = jest.spyOn(window, 'scrollTo').mockImplementation(() => {});
     await TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      declarations: [],
+      providers: [provideZoneChangeDetection()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ChaptersComponent);
@@ -24,8 +27,98 @@ describe('ChaptersComponent', () => {
     fixture.detectChanges();
   });
 
+  afterEach(() => scrollTo.mockRestore());
+
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('submits Search as a form and shows the empty result state', async () => {
+    await fixture.whenStable();
+    const input = page.querySelector<HTMLInputElement>('.search-input')!;
+    input.value = 'karma';
+    input.dispatchEvent(new Event('input'));
+    page.querySelector<HTMLButtonElement>('form.search-bar button[type="submit"]')!.click();
+
+    http.expectOne(({ url, params }) =>
+      url === '/api/slokaSearch' && params.get('searchText') === 'karma',
+    ).flush([]);
+    fixture.detectChanges();
+
+    expect(page.querySelector('.no-results')?.textContent?.trim()).toBe('No results found.');
+  });
+
+  it('shows feedback when the search response has an unexpected format', async () => {
+    await fixture.whenStable();
+    const input = page.querySelector<HTMLInputElement>('.search-input')!;
+    input.value = 'karma';
+    input.dispatchEvent(new Event('input'));
+    page.querySelector('form.search-bar')!.dispatchEvent(new Event('submit'));
+
+    http.expectOne(({ url }) => url === '/api/slokaSearch').flush({});
+    fixture.detectChanges();
+    expect(page.querySelector('.search-dialog [role="alert"]')?.textContent)
+      .toContain('Search is unavailable');
+  });
+
+  it('shows the three chapter resource links in Downloads', () => {
+    component.onReadingModeChange('english');
+    component.showSlokas(component.chapters[2]);
+    const links = [
+      ['/api/chapterAudio/2', 'Download audio', '/chapter-2.mp3'],
+      ['/api/chapterResource/2?content=english', 'Download PDF', '/chapter-2.pdf'],
+      ['/api/chapterResource/2?content=tamil', 'Download Tamil PDF', '/chapter-2-tamil.pdf'],
+    ];
+
+    for (const [resource, , url] of links) {
+      const requests = http.match(resource);
+      expect(requests.length).toBeGreaterThan(0);
+      requests.forEach((request) => request.flush({ url }));
+    }
+    fixture.detectChanges();
+
+    const downloads = page.querySelector<HTMLDetailsElement>('.chapter-downloads')!;
+    expect(downloads.querySelector('summary')?.textContent?.trim()).toBe('Downloads');
+    expect(
+      Array.from(downloads.querySelectorAll('a'), (link) => [
+        link.textContent?.trim(),
+        link.getAttribute('href'),
+      ]),
+    ).toEqual(links.map(([, label, url]) => [label, url]));
+  });
+
+  it('jumps to the selected verse heading and resets the picker on chapter change', async () => {
+    component.showSlokas(component.chapters[2]);
+    selectReadingMode('english');
+    const picker = page.querySelector<HTMLSelectElement>('#verse-jump')!;
+    const target = page.querySelector<HTMLElement>('[data-verse="70"]')!;
+    target.scrollIntoView = jest.fn();
+    const focus = jest.spyOn(target, 'focus');
+
+    picker.selectedIndex = 70;
+    picker.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    page.querySelector('form.verse-jump')!.dispatchEvent(new Event('submit'));
+
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(target.scrollIntoView).toHaveBeenCalledWith({ block: 'start' });
+    fixture.detectChanges();
+
+    const returnButton = page.querySelector<HTMLButtonElement>('.back-to-top')!;
+    expect(returnButton.textContent?.trim()).toBe('Back to Top');
+    const pickerFocus = jest.spyOn(picker, 'focus');
+    scrollTo.mockClear();
+    returnButton.click();
+    fixture.detectChanges();
+    expect(pickerFocus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
+    expect(page.querySelector('.back-to-top')).toBeNull();
+
+    component.showSlokas(component.chapters[19]);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(picker.selectedIndex).toBe(0);
+    expect(picker.options.length).toBe(23);
   });
 
   function openSandhi(): void {
@@ -36,7 +129,7 @@ describe('ChaptersComponent', () => {
 
   function selectReadingMode(mode: string): void {
     const menu = page.querySelector<HTMLSelectElement>(
-      'select[aria-label="Reading language"]',
+      '#reading-mode',
     )!;
     menu.value = mode;
     menu.dispatchEvent(new Event('change'));
@@ -69,6 +162,20 @@ describe('ChaptersComponent', () => {
       heading.textContent?.trim(),
     );
     expect(labels).toEqual(['मङ्गलाचरणम्', 'श्लोकाः 42-44', 'पुष्पिका']);
+    const groupedHeading = reader.querySelector<HTMLElement>('[data-verse~="43"]')!;
+    groupedHeading.scrollIntoView = jest.fn();
+    component.jumpVerse = 43;
+    component.jumpToVerse(page.querySelector('.reading-column')!);
+    expect(groupedHeading.scrollIntoView).toHaveBeenCalledWith({ block: 'start' });
+
+    const middleVerse = reader.querySelector('[aria-label="Verse 43 controls"]')!;
+    const meaning = middleVerse.querySelectorAll('button')[1];
+    meaning.click();
+    http.expectOne('/api/sloka/2/43?content=sanskrit').flush({
+      meaning: 'Meaning for verse 43.',
+    });
+    fixture.detectChanges();
+    expect(middleVerse.parentElement?.textContent).toContain('Meaning for verse 43.');
     const [opening, group] = Array.from(
       reader.querySelectorAll<HTMLButtonElement>('button[aria-expanded]'),
     );
