@@ -1,9 +1,10 @@
 import 'zone.js';
 import 'zone.js/testing';
+import { getPlatform } from '@angular/core';
 import { setupZoneTestEnv } from 'jest-preset-angular/setup-env/zone';
 
-// Initialize Angular testing environment for Jest
-setupZoneTestEnv();
+// The Angular CLI Jest builder initializes the test platform before this file.
+if (!getPlatform()) setupZoneTestEnv();
 
 // Mock IntersectionObserver for Jest
 class MockIntersectionObserver {

@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ApiService } from '../services/api.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SlokaSearchResult } from '@app/models/sloka-search-result.model';
 import { UtilityService } from '@app/services/utility.service';
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-search-results',
   templateUrl: './search-results.component.html',
   styleUrls: ['./search-results.component.css'],

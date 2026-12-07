@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   ViewChild,
@@ -18,6 +19,7 @@ import { SlokaData } from '@app/models/sloka-data.model';
 import { VersePlaybackService } from '../services/verse-playback.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-sloka',
   templateUrl: './sloka.component.html',
   styleUrls: ['./sloka.component.css'],

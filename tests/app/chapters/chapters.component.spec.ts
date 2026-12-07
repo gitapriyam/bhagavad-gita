@@ -1,3 +1,4 @@
+import { provideZoneChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {
   HttpClientTestingModule,
@@ -16,7 +17,7 @@ describe('ChaptersComponent', () => {
     scrollTo = jest.spyOn(window, 'scrollTo').mockImplementation(() => {});
     await TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      declarations: [],
+      providers: [provideZoneChangeDetection()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ChaptersComponent);

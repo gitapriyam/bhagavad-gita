@@ -1,18 +1,11 @@
+const { createCjsPreset } = require('jest-preset-angular/presets');
+
 module.exports = {
-  preset: 'jest-preset-angular',
+  ...createCjsPreset({
+    testEnvironment: 'jest-preset-angular/build/environments/jest-jsdom-env',
+  }),
   setupFilesAfterEnv: ['<rootDir>/setup-jest.ts'],
   testMatch: ['**/tests/**/+(*.)+(spec).+(ts)'],
-  moduleFileExtensions: ['ts', 'html', 'js', 'json'],
-  transform: {
-    '^.+\\.(ts|js|html)$': [
-      'jest-preset-angular',
-      {
-        tsconfig: '<rootDir>/tsconfig.spec.json',
-        stringifyContentPathRegex: '\\.(html|svg)$',
-      },
-    ],
-  },
-  testEnvironment: 'jsdom',
   moduleNameMapper: {
     '^@app/(.*)$': '<rootDir>/src/app/$1',
     '^@environments/(.*)$': '<rootDir>/src/environments/$1',

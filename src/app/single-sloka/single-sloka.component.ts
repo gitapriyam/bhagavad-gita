@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, Output, EventEmitter } from '@angular/core';
 import { UtilityService } from '../services/utility.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,6 +7,7 @@ import { VerseActionsComponent } from '../verse-actions/verse-actions.component'
 import { SlokaData } from '@app/models/sloka-data.model';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-single-sloka',
   template: `<div class="sloka-single-container">
     <h4 tabindex="-1" [attr.data-verse]="index + 1">{{ getSlokaTitle(index) }}</h4>

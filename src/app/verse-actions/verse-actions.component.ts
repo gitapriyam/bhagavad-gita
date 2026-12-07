@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   Input,
@@ -13,6 +14,7 @@ import { ApiService } from '../services/api.service';
 import { VersePlaybackService } from '../services/verse-playback.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-verse-actions',
   standalone: true,
   templateUrl: './verse-actions.component.html',

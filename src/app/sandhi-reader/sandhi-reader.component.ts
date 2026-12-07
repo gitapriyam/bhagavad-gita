@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnChanges, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { SandhiPassage, SandhiVerse } from '../models/sandhi-chapter.model';
 import { VerseActionsComponent } from '../verse-actions/verse-actions.component';
@@ -11,6 +11,7 @@ interface SandhiRow extends SandhiPassage {
 }
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-sandhi-reader',
   standalone: true,
   imports: [VerseActionsComponent],

@@ -1,10 +1,11 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { SlokaComponent } from '../sloka/sloka.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { VerseActionsComponent } from '../verse-actions/verse-actions.component';
 import { SlokaData } from '@app/models/sloka-data.model';
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-grouped-sloka',
   template: `
     <div class="sloka-group-container">

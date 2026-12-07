@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   OnInit,
   OnDestroy,
@@ -29,6 +30,7 @@ import { SandhiReaderComponent } from '../sandhi-reader/sandhi-reader.component'
 type ReadingMode = 'english' | 'sanskrit' | 'sanskrit-sandhi';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-chapters',
   templateUrl: './chapters.component.html',
   styleUrls: ['./chapters.component.css'],
@@ -399,7 +401,7 @@ export class ChaptersComponent implements OnInit, OnDestroy {
   }
 
   @HostListener('document:keydown.escape', ['$event'])
-  onEscape(event: KeyboardEvent) {
+  onEscape(event: Event) {
     const disclosure = this.toolbarDisclosures.find(
       ({ nativeElement }) => nativeElement.open,
     )?.nativeElement;
