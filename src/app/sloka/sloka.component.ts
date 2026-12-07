@@ -6,6 +6,7 @@ import {
   OnChanges,
   SimpleChanges,
   OnInit,
+  OnDestroy,
   AfterViewInit,
   Output,
   EventEmitter,
@@ -14,6 +15,7 @@ import { UtilityService } from '../services/utility.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SlokaData } from '@app/models/sloka-data.model';
+import { VersePlaybackService } from '../services/verse-playback.service';
 
 @Component({
   selector: 'app-sloka',
@@ -22,7 +24,7 @@ import { SlokaData } from '@app/models/sloka-data.model';
   standalone: true,
   imports: [CommonModule, FormsModule],
 })
-export class SlokaComponent implements OnInit, OnChanges, AfterViewInit {
+export class SlokaComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
   @Input() chapterId: number = 0;
   @Input() showSanskrit: boolean = false;
   @Input() slokaTitle: string = '';
@@ -34,7 +36,18 @@ export class SlokaComponent implements OnInit, OnChanges, AfterViewInit {
   @ViewChild('audioPlayer', { static: false })
   audioPlayer!: ElementRef<HTMLAudioElement>;
 
-  constructor(private utilityService: UtilityService) {}
+  constructor(
+    private utilityService: UtilityService,
+    protected playback: VersePlaybackService,
+  ) {}
+
+  ngOnDestroy(): void {
+    const audio = this.audioPlayer?.nativeElement;
+    if (audio) {
+      audio.pause();
+      this.playback.release(audio);
+    }
+  }
 
   ngOnInit(): void {
     if (this.slokaGroup.length > 0) {

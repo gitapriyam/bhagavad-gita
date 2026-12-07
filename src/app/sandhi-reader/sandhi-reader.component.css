@@ -3,8 +3,12 @@
   min-width: 0;
 }
 
+.sandhi-row {
+  padding-block: 1.2em;
+}
+
 .sandhi-row + .sandhi-row {
-  margin-top: 1em;
+  border-block-start: 1px solid var(--card-border-color);
 }
 
 .row-label,
@@ -14,16 +18,10 @@
   font-size: 0.9em;
 }
 
-.sandhi-card {
-  background: var(--card-background-color);
-  border: 1px solid var(--card-border-color);
-  border-radius: 0.65em;
-}
-
 .verse-text {
   display: block;
   width: 100%;
-  padding: 0.75em;
+  padding: 0;
   border: 0;
   border-radius: inherit;
   background: transparent;
@@ -34,7 +32,7 @@
 }
 
 .verse-text:focus-visible {
-  outline: 2px solid var(--search-accent);
+  outline: 2px solid var(--accent-color);
   outline-offset: -2px;
 }
 
@@ -42,12 +40,12 @@
 .sandhi-detail p {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  line-height: 1.55;
+  line-height: 1.65;
 }
 
 .sandhi-detail {
-  margin-inline: 0.75em;
-  padding-block: 0.75em;
+  margin-block-start: 0.75em;
+  padding-block-start: 0.75em;
   border-top: 1px solid var(--card-border-color);
 }
 

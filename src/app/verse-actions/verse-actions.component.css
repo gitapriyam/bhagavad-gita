@@ -1,0 +1,75 @@
+:host {
+  display: block;
+  margin-block-start: 0.6rem;
+}
+
+.verse-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.verse-actions button {
+  min-block-size: 2.25rem;
+  padding: 0.25em 0.65em;
+  border: 1px solid var(--control-border-color);
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.875em;
+  cursor: pointer;
+}
+
+.verse-actions button:enabled:hover {
+  background: var(--hover-background);
+}
+
+.verse-actions button[aria-expanded='true'] {
+  background: var(--accent-background);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.verse-actions button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.verse-actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.verse-audio:not([hidden]),
+.verse-meaning,
+.verse-status {
+  margin-block: 0.6rem 0;
+}
+
+audio {
+  display: block;
+  width: min(100%, 21rem);
+}
+
+audio[hidden] {
+  display: none;
+}
+
+.verse-meaning {
+  padding-inline-start: 0.8rem;
+  border-inline-start: 2px solid var(--card-border-color);
+}
+
+.verse-meaning p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.verse-number,
+.verse-status {
+  color: var(--secondary-text-color);
+  font-size: 0.875em;
+}

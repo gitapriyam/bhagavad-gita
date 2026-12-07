@@ -3,12 +3,13 @@ import { UtilityService } from '../services/utility.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SlokaComponent } from '../sloka/sloka.component';
+import { VerseActionsComponent } from '../verse-actions/verse-actions.component';
 import { SlokaData } from '@app/models/sloka-data.model';
 
 @Component({
   selector: 'app-single-sloka',
   template: `<div class="sloka-single-container">
-    <h4>{{ getSlokaTitle(index) }}</h4>
+    <h4 tabindex="-1" [attr.data-verse]="index + 1">{{ getSlokaTitle(index) }}</h4>
     <div (click)="onToggle()" class="custom-pre clickable">
       <ng-container *ngIf="sloka !== undefined && sloka !== null; else loading">
         <pre class="custom-pre clickable">{{ sloka.text }}</pre>
@@ -17,6 +18,11 @@ import { SlokaData } from '@app/models/sloka-data.model';
     <ng-template #loading>
       <pre class="custom-pre clickable">Loading sloka {{ index + 1 }}...</pre>
     </ng-template>
+    <app-verse-actions
+      [chapterId]="chapterId"
+      [verseNumber]="index + 1"
+      [sloka]="sloka ?? null"
+    ></app-verse-actions>
     <div *ngIf="expandedSloka === index">
       <app-sloka
         [chapterId]="chapterId"
@@ -28,7 +34,7 @@ import { SlokaData } from '@app/models/sloka-data.model';
     </div>
   </div>`,
   standalone: true,
-  imports: [CommonModule, FormsModule, SlokaComponent],
+  imports: [CommonModule, FormsModule, SlokaComponent, VerseActionsComponent],
 })
 export class SingleSlokaComponent {
   @Input() index!: number;

@@ -41,7 +41,7 @@ Select Chapter By Index
 Validate Chapter Resource Link
     [Arguments]    ${label}    ${expected_url_fragment}
     [Documentation]    Validates the chapter download link in the toolbar.
-    ${resource}=    Set Variable    css=.title-bar a[aria-label="${label}"]
+    ${resource}=    Set Variable    css=.download-panel a >> text="${label}"
     Wait For Elements State    ${resource}    visible
     Wait For Condition    Attribute    ${resource}    href    contains    ${expected_url_fragment}    timeout=15s
 
@@ -105,6 +105,7 @@ Sloka Cookie Is Used On Reload
 
 Chapter URL Resources Are Valid
     [Tags]    smoke
+    Click    css=.chapter-downloads summary
     Validate Chapter Resource Link    Download audio        slokastorage
     Validate Chapter Resource Link    Download PDF          slokastorage
     Validate Chapter Resource Link    Download Tamil PDF    tamil.pdf

@@ -20,7 +20,7 @@
               <!-- Single Sloka -->
               <app-single-sloka
                 [index]="currentSlokaData[0]"
-                [sloka]="slokas[expandedSloka !== undefined && expandedSloka !== null ? expandedSloka : index]"
+                [sloka]="slokas[currentSlokaData[0]] ?? null"
                 [expandedSloka]="expandedSloka ?? -1"
                 [chapterId]="chapterId"
                 [showSanskrit]="showSanskrit"

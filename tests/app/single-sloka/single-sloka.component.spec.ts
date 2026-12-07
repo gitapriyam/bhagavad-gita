@@ -58,6 +58,35 @@ describe('SingleSlokaComponent', () => {
     expect(component.slokaToggle.emit).toHaveBeenCalledWith(0);
   });
 
+  it('opens meaning and plays audio inline for the displayed verse', () => {
+    component.expandedSloka = -1;
+    component.sloka = {
+      chapter: 1,
+      sloka_number: 1,
+      text: 'Sloka 1 text',
+      meaning: 'Meaning of verse one.',
+      audio_url: '/verse-1.mp3',
+    };
+    fixture.detectChanges();
+
+    const page: HTMLElement = fixture.nativeElement;
+    const controls = page.querySelector('app-verse-actions')!;
+    const [listen, meaning] = Array.from(controls.querySelectorAll('button'));
+    const audio = controls.querySelector('audio')!;
+    const play = jest.spyOn(audio, 'play');
+
+    meaning.click();
+    fixture.detectChanges();
+    expect(meaning.getAttribute('aria-expanded')).toBe('true');
+    expect(controls.textContent).toContain('Meaning of verse one.');
+
+    listen.click();
+    fixture.detectChanges();
+    expect(audio.getAttribute('src')).toBe('/verse-1.mp3');
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(page.querySelector('[data-verse="1"]')?.textContent).toContain('Verse 1');
+  });
+
   it('should return correct sloka title', () => {
     jest
       .spyOn(component['utilityService'], 'getSlokaTitle')
