@@ -13,7 +13,8 @@ on:
 jobs:
   verify_and_deploy:
     name: Verify and Deploy
-    runs-on: ubuntu-latest
+    # The pinned Playwright release supports Chromium on Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
 
@@ -122,6 +123,24 @@ jobs:
           echo "Deployment Environment: $SWA_CLI_DEPLOY_ENV"
           echo "Should Deploy: $SHOULD_DEPLOY"
 
+      # Verify browser setup on PRs before a merge can trigger deployment.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up venv and install Robot Framework
+        run: |
+          python -m venv "$RUNNER_TEMP/rf-venv"
+          source "$RUNNER_TEMP/rf-venv/bin/activate"
+          pip install --upgrade pip
+          pip install -r robot-tests/requirements.txt
+
+      - name: Initialize Robot Framework Browser
+        run: |
+          source "$RUNNER_TEMP/rf-venv/bin/activate"
+          rfbrowser init
+
       - name: Validate Azure Deployment Token
         if: env.SHOULD_DEPLOY == 'true'
         run: |
@@ -168,29 +187,6 @@ jobs:
           output_location: ''
           skip_app_build: true
           skip_api_build: true
-
-      # Step 13: Set up Python
-      - name: Set up Python
-        if: env.SHOULD_DEPLOY == 'true'
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      # Step 14: Set up Python venv and install Robot Framework
-      - name: Set up venv and install Robot Framework
-        if: env.SHOULD_DEPLOY == 'true'
-        run: |
-          python -m venv "$RUNNER_TEMP/rf-venv"
-          source "$RUNNER_TEMP/rf-venv/bin/activate"
-          pip install --upgrade pip
-          pip install -r robot-tests/requirements.txt
-
-      # Step 15: Install Robot Framework Browser
-      - name: Initialize Robot Framework Browser
-        if: env.SHOULD_DEPLOY == 'true'
-        run: |
-          source "$RUNNER_TEMP/rf-venv/bin/activate"
-          rfbrowser init
 
       # Step 16: Set AZURE_STATIC_WEB_APPS_URL based on environment
       - name: Set AZURE_STATIC_WEB_APPS_URL
