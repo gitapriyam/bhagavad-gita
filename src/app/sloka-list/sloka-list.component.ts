@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   Input,
   Output,
@@ -23,8 +24,11 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CookieService } from 'ngx-cookie-service';
 import { LoggerService } from '../services/logging.service';
+import { Subscription } from 'rxjs';
+import { finalize } from 'rxjs/operators';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-sloka-list',
   templateUrl: './sloka-list.component.html',
   styleUrls: ['./sloka-list.component.css'],
@@ -47,7 +51,7 @@ export class SlokaListComponent
   isSlokaGroupsReady: boolean = false;
   slokaData: number[][] = [];
   expandedSloka: number | null = null;
-  slokas: { [key: number]: SlokaData } = {}; // Store slokas by index
+  slokas: Partial<Record<number, SlokaData>> = {};
   slokaMeanings: { [key: number]: string } = {}; // Store meanings by index
   slokaAudioUrls: { [key: number]: string } = {}; // Store audio URLs by index
   indices: number[] = [];
@@ -56,6 +60,9 @@ export class SlokaListComponent
   observer: IntersectionObserver | null = null;
   private mutationObserver?: MutationObserver;
   private observerTimer?: ReturnType<typeof setTimeout>;
+  private chapterLoad = 0;
+  private verseRequests = new Subscription();
+  private pendingSlokas = new Set<number>();
   isViewportLoading = true;
   viewportIndices: number[] = []; // Add this property to track indices in the viewport
   visibleSlokaIndices = new Set<number>();
@@ -102,6 +109,8 @@ export class SlokaListComponent
   }
 
   ngOnDestroy(): void {
+    this.chapterLoad++;
+    this.verseRequests.unsubscribe();
     clearTimeout(this.observerTimer);
     this.observer?.disconnect();
     this.mutationObserver?.disconnect();
@@ -137,10 +146,12 @@ export class SlokaListComponent
   }
 
   async populateSlokaData(): Promise<void> {
+    const chapterLoad = this.chapterLoad;
     const isProduction: boolean = environment.production ? true : false;
     // Prefill with standalone sloka data
-    this.slokaData = [];
-    this.slokaData = Array.from({ length: this.slokaCount }, (_, i) => [0]);
+    this.slokaData = Array.from({ length: this.slokaCount }, (_, index) => [index]);
+    this.isSlokaGroupsReady = false;
+    this.computeIndices();
     // Fetch data once and process it to identify grouped slokas
     if (this.showSanskrit) {
       interface SlokaGroup {
@@ -151,9 +162,14 @@ export class SlokaListComponent
         groups: SlokaGroup[];
         readiness: SandhiReadiness;
       }
-      const data: SlokaGroupData = await this.apiService
-        .getSlokaGroupData(this.chapterId)
-        .toPromise();
+      let data: SlokaGroupData;
+      try {
+        data = await this.apiService.getSlokaGroupData(this.chapterId).toPromise();
+      } catch {
+        return; // The standalone verses remain available if grouping fails.
+      }
+      if (chapterLoad !== this.chapterLoad) return;
+
       const ready = this.slokaService.isSlokaGroupReady(
         isProduction,
         data.readiness,
@@ -168,9 +184,6 @@ export class SlokaListComponent
       }
     }
 
-    this.slokaData = this.slokaData.map((item, index) =>
-      item[0] === 0 ? [index] : item,
-    );
     // Optimize slokaData to remove overlaps
     this.optimizeSlokaData();
     // Compute indices after slokaData is populated
@@ -178,6 +191,9 @@ export class SlokaListComponent
   }
 
   loadSlokas(): void {
+    this.chapterLoad++;
+    this.verseRequests.unsubscribe();
+    this.verseRequests = new Subscription();
     this.slokas = {}; // Reset slokas
     this.expandedSloka = null;
     this.populateSlokaData();
@@ -265,8 +281,12 @@ export class SlokaListComponent
   }
 
   fetchSloka(slokaIndex: number): void {
-    this.apiService
+    if (this.pendingSlokas.has(slokaIndex)) return;
+
+    this.pendingSlokas.add(slokaIndex);
+    const request = this.apiService
       .getSloka(this.chapterId, slokaIndex + 1, this.getContentType())
+      .pipe(finalize(() => this.pendingSlokas.delete(slokaIndex)))
       .subscribe(
         (data: SlokaData) => {
           this.slokas[slokaIndex] = data;
@@ -284,6 +304,7 @@ export class SlokaListComponent
           console.error(errorMsg);
         },
       );
+    this.verseRequests.add(request);
   }
 
   onSlokaClick(index: number): void {

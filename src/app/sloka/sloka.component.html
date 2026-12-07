@@ -47,7 +47,7 @@
     <div class="card">
       <h4>Shloka Audio</h4>
       <div class="audio">
-        <audio #audioPlayer controls>
+        <audio #audioPlayer controls (play)="playback.activate(audioPlayer)">
           Your browser does not support the audio element.
         </audio>
       </div>

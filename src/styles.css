@@ -1,47 +1,47 @@
-/* Define CSS variables for light and dark modes */
+/* Reader palette follows the system appearance, including native controls. */
 :root {
+  color-scheme: light dark;
   --font-family: Arial, sans-serif;
   --font-size: 16px;
-  --primary-color: #007bff;
-  --background-color: #ffffff;
-  --text-color: #000000;
-  --card-background-color: #f8f8f8;
-  --card-border-color: #ddd;
+  --background-color: #faf5eb;
+  --text-color: #342b22;
+  --secondary-text-color: #685847;
+  --toolbar-background: #f3ebde;
+  --card-background-color: #f6eee2;
+  --card-border-color: #ddd0bc;
+  --control-border-color: #8d7b65;
+  --hover-background: #eee4d5;
+  --accent-color: #775324;
+  --accent-background: #eee1cb;
   --container-padding: 20px;
-  --modal-background-color: #fefefe;
-  --modal-text-color: #000000;
-  --modal-overlay-color: rgba(0, 0, 0, 0.4);
-  --modal-border-color: #888;
-  --border-color: #000;
-  --footer-bg: #f8f9fa;
-  --footer-fg: #444;
-  --footer-border: #e0e0e0;
-  --search-accent: #0056b3;
-  --secondary-text-color: #666;
-  --ios-background: #f2f2f7;
-  --ios-secondary-text: #8e8e93;
-  --ios-separator: #e5e5ea;
+  --modal-background-color: #fff9ef;
+  --modal-overlay-color: rgb(37 30 22 / 45%);
+  --modal-text-color: var(--text-color);
+  --modal-border-color: var(--card-border-color);
+  --border-color: var(--control-border-color);
+  --primary-color: var(--accent-color);
+  --search-accent: var(--accent-color);
+  --footer-bg: var(--toolbar-background);
+  --footer-fg: var(--secondary-text-color);
+  --footer-border: var(--card-border-color);
+  --ios-secondary-text: var(--secondary-text-color);
+  --ios-separator: var(--card-border-color);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background-color: #121212;
-    --text-color: #ffffff;
-    --card-background-color: #1e1e1e;
-    --card-border-color: #333;
-    --modal-background-color: #1e1e1e;
-    --modal-text-color: #ffffff;
-    --modal-overlay-color: rgba(0, 0, 0, 0.8);
-    --modal-border-color: #555;
-    --border-color: #fff;
-    --footer-bg: #181818;
-    --footer-fg: #e0e0e0;
-    --footer-border: #333;
-    --search-accent: #80bfff;
-    --secondary-text-color: #b5b5b5;
-    --ios-background: #121212;
-    --ios-secondary-text: #98989d;
-    --ios-separator: #38383a;
+    --background-color: #25221e;
+    --text-color: #f4ecdd;
+    --secondary-text-color: #c4b6a4;
+    --toolbar-background: #2e2923;
+    --card-background-color: #302b25;
+    --card-border-color: #51483d;
+    --control-border-color: #8f7e68;
+    --hover-background: #40372e;
+    --accent-color: #d3ae75;
+    --accent-background: #463a2b;
+    --modal-background-color: #332d26;
+    --modal-overlay-color: rgb(15 12 9 / 75%);
   }
 }
 
@@ -64,14 +64,6 @@ body {
   }
 }
 
-body.light-theme {
-  --border-color: var(--border-color-light);
-}
-
-body.dark-theme {
-  --border-color: var(--border-color-dark);
-}
-
 .container {
   display: flex;
   flex-direction: column;
@@ -83,10 +75,6 @@ body.dark-theme {
 }
 
 @media (max-width: 767px) {
-  body {
-    background: var(--ios-background);
-  }
-
   .container {
     padding: 12px 16px
       max(24px, env(safe-area-inset-bottom));
@@ -141,8 +129,7 @@ header h3 {
 }
 
 .custom-pre {
-  color: var(--text-color-light);
-  background: var(--background-color-light);
+  color: inherit;
   font-family: inherit;
   font-size: inherit;
   margin: 0;
@@ -151,7 +138,15 @@ header h3 {
   /* This ensures that the content wraps within the parent container */
   word-wrap: break-word;
   /* This ensures that long words break and wrap within the parent container */
-  background: inherit;
+}
+
+.reading-column [data-verse] {
+  scroll-margin-block-start: var(--verse-scroll-offset);
+}
+
+.reading-column [data-verse]:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
 }
 
 .breadcrumb {
@@ -355,7 +350,7 @@ h4 {
   top: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--modal-overlay-color);
   justify-content: center;
   align-items: center;
 }
@@ -363,7 +358,7 @@ h4 {
   display: flex;
 }
 .modal-content.help-modal-content {
-  background: #fff;
+  background: var(--modal-background-color);
   padding: 1.5em;
   border-radius: 8px;
   max-width: 800px;
@@ -389,36 +384,12 @@ h4 {
 
 .modal-content .close:hover,
 .modal-content .close:focus {
-  color: #0056b3;
+  color: var(--text-color);
   background: none;
-}
-
-body.dark-mode .modal-content .close {
-  color: #fff; /* White for dark backgrounds */
-}
-
-.modal-content.search-modal-content {
-  background: var(--modal-background-color);
-  color: var(--modal-text-color);
-  border-color: var(--modal-border-color);
-  max-width: 600px;
-  width: 95vw;
-  max-height: 90vh;
-  padding: 1em;
-  overflow-y: auto;
-  position: relative;
-  box-sizing: border-box;
 }
 
 /* Responsive adjustments for small screens */
 @media (max-width: 600px) {
-  .modal-content.search-modal-content {
-    padding: 0.5em 0.5em 1em 0.5em;
-    max-width: 98vw;
-    width: 98vw;
-    max-height: 92vh;
-    font-size: 1em;
-  }
   .modal-content .close {
     top: 0.5em;
     right: 0.5em;

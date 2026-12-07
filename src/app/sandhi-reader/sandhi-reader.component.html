@@ -9,7 +9,12 @@
   <section class="sandhi-reader" aria-label="Sanskrit Sandhi" lang="sa">
     @for (row of rows; track $index) {
       <article class="sandhi-row">
-        <h3 class="row-label" [id]="'sandhi-label-' + $index">
+        <h3
+          class="row-label"
+          [id]="'sandhi-label-' + $index"
+          [attr.data-verse]="row.verseNumbers"
+          [attr.tabindex]="row.verseNumbers ? -1 : null"
+        >
           {{ row.label }}
         </h3>
         <div class="sandhi-card">
@@ -43,6 +48,13 @@
             }
           </div>
         </div>
+        @for (verse of row.verses ?? []; track verse) {
+          <app-verse-actions
+            [chapterId]="chapterId"
+            [verseNumber]="verse"
+            [showVerseNumber]="(row.verses?.length ?? 0) > 1"
+          ></app-verse-actions>
+        }
       </article>
     }
   </section>
