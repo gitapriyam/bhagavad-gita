@@ -1,0 +1,65 @@
+/* The reader defaults to light appearance. */
+:root {
+  color-scheme: light;
+  --font-family: Arial, sans-serif;
+  --font-size: 16px;
+  --background-color: #fffefa;
+  --text-color: #30271d;
+  --secondary-text-color: #67533b;
+  --toolbar-background: #fff3d9;
+  --card-background-color: #fff8e9;
+  --card-border-color: #e8d9bf;
+  --control-border-color: #917952;
+  --hover-background: #f9edcf;
+  --accent-color: #815515;
+  --accent-background: #ffedc3;
+  --container-padding: 20px;
+  --modal-background-color: #fffdf9;
+  --modal-overlay-color: rgb(37 30 22 / 45%);
+  --modal-text-color: var(--text-color);
+  --modal-border-color: var(--card-border-color);
+  --border-color: var(--control-border-color);
+  --primary-color: var(--accent-color);
+  --search-accent: var(--accent-color);
+  --footer-bg: var(--toolbar-background);
+  --footer-fg: var(--secondary-text-color);
+  --footer-border: var(--card-border-color);
+  --ios-secondary-text: var(--secondary-text-color);
+  --ios-separator: var(--card-border-color);
+}
+
+:root[data-reader-theme="dark"] {
+  color-scheme: dark;
+  --background-color: #2e2923;
+  --text-color: #fff3dc;
+  --secondary-text-color: #d9c8ae;
+  --toolbar-background: #383026;
+  --card-background-color: #3b3228;
+  --card-border-color: #5d503f;
+  --control-border-color: #a69070;
+  --hover-background: #493c2e;
+  --accent-color: #f2c47b;
+  --accent-background: #503d25;
+  --modal-background-color: #3c3329;
+  --modal-overlay-color: rgb(15 12 9 / 75%);
+}
+
+.site-title {
+  margin: 0 0 1.25rem;
+  color: var(--text-color);
+  font: 700 clamp(2.25rem, 6vw, 3.5rem)/1.15 Georgia, serif;
+}
+
+.site-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--secondary-text-color);
+  font-size: 0.875rem;
+}
+
+.site-breadcrumb a {
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}

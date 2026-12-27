@@ -1,0 +1,136 @@
+body.resource-page {
+  margin: 0;
+  background: var(--background-color);
+  color: var(--text-color);
+  font: 16px/1.6 var(--font-family);
+}
+
+.resource-toolbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  padding: 1rem max(1rem, env(safe-area-inset-left));
+  background: var(--toolbar-background);
+  border-block-end: 1px solid var(--card-border-color);
+}
+
+.resource-content {
+  box-sizing: border-box;
+  max-inline-size: 42rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 8vw, 5rem) 1.25rem 3rem;
+}
+
+.resource-content .row {
+  margin-inline: 0;
+}
+
+.resource-content h2 {
+  font: 700 1.45rem/1.2 Georgia, serif;
+}
+
+.resource-content a {
+  color: var(--accent-color);
+  text-underline-offset: 0.18em;
+}
+
+.resource-content a:not([data-toggle]) {
+  text-decoration: underline;
+}
+
+.resource-page :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.resource-content details,
+.resource-content .panel-group {
+  padding-block: 0.75rem;
+  margin: 0;
+  border-block-start: 1px solid var(--card-border-color);
+}
+
+.resource-content summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.resource-content p {
+  margin-block: 0.75rem 0;
+  color: var(--secondary-text-color);
+}
+
+.resource-content .panel,
+.resource-content .panel-heading {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  box-shadow: none;
+}
+
+.resource-content .panel-heading {
+  padding: 0;
+}
+
+.resource-content .panel-title > a {
+  display: block;
+  padding: 0.35rem 0;
+  font-weight: 700;
+}
+
+.resource-content .panel-body {
+  padding: 0.45rem 0 0;
+}
+
+.resource-content .panel-heading + .panel-collapse > .panel-body {
+  border: 0;
+}
+
+.resource-content .table {
+  table-layout: fixed;
+  margin-block: 0.75rem 0;
+  color: inherit;
+}
+
+.resource-content .table :is(th, td) {
+  padding: 0.6rem 0.35rem;
+  border-color: var(--card-border-color);
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+.resource-content .table-hover > tbody > tr:hover {
+  background: var(--hover-background);
+}
+
+.resource-content .btn {
+  min-block-size: 2.25rem;
+  margin-block: 0.125rem;
+  padding-inline: 0.55rem;
+  border: 1px solid var(--control-border-color);
+  border-radius: 0.5rem;
+  background: var(--card-background-color);
+  color: var(--text-color);
+}
+
+.resource-content .btn:hover:not(:disabled) {
+  background: var(--hover-background);
+}
+
+.resource-content .btn:disabled {
+  opacity: 0.55;
+}
+
+.resource-content [id] {
+  scroll-margin-top: 4rem;
+}
+
+@media (max-width: 480px) {
+  .resource-content {
+    padding-inline: 1rem;
+  }
+
+  .resource-content .glyphicon {
+    display: none;
+  }
+}

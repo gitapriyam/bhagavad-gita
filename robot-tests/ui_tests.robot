@@ -68,12 +68,12 @@ Landing Page Links To Reader And Resources
     Get Title    ==    Gita Abhyasa
     Click    css=a[href="/vishnu/index.html"]
     Get Url    ==    ${APP_URL.rstrip('/')}/vishnu/index.html
-    Wait For Elements State    text=Welcome to Vishnu SahasraNamam    visible
+    Get Text    css=h1.site-title    ==    Vishnu Sahasranamam
     Click    css=nav[aria-label="Breadcrumb"] a
     Get Url    ==    ${APP_URL.rstrip('/')}/home
     Click    css=a[href="/narayana/index.html"]
     Get Url    ==    ${APP_URL.rstrip('/')}/narayana/index.html
-    Wait For Elements State    text=Welcome to Narayaneeyam Abhyasa    visible
+    Get Text    css=h1.site-title    ==    Narayaneeyam
     Click    css=nav[aria-label="Breadcrumb"] a
     Get Url    ==    ${APP_URL.rstrip('/')}/home
     Get Text    css=a.reader-link    ==    Bhagavad Gita
