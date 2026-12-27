@@ -1,8 +1,6 @@
 {
     "routes": [
-        {"route": "/vishnu", "rewrite": "/vishnu/index.html"},
         {"route": "/vishnu/", "rewrite": "/vishnu/index.html"},
-        {"route": "/narayana", "rewrite": "/narayana/index.html"},
         {"route": "/narayana/", "rewrite": "/narayana/index.html"}
     ],
     "navigationFallback": {
