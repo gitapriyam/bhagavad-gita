@@ -1,20 +1,20 @@
-/* Reader palette follows the system appearance, including native controls. */
+/* The reader defaults to light appearance. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --font-family: Arial, sans-serif;
   --font-size: 16px;
-  --background-color: #faf5eb;
-  --text-color: #342b22;
-  --secondary-text-color: #685847;
-  --toolbar-background: #f3ebde;
-  --card-background-color: #f6eee2;
-  --card-border-color: #ddd0bc;
-  --control-border-color: #8d7b65;
-  --hover-background: #eee4d5;
-  --accent-color: #775324;
-  --accent-background: #eee1cb;
+  --background-color: #fffefa;
+  --text-color: #30271d;
+  --secondary-text-color: #67533b;
+  --toolbar-background: #fff3d9;
+  --card-background-color: #fff8e9;
+  --card-border-color: #e8d9bf;
+  --control-border-color: #917952;
+  --hover-background: #f9edcf;
+  --accent-color: #815515;
+  --accent-background: #ffedc3;
   --container-padding: 20px;
-  --modal-background-color: #fff9ef;
+  --modal-background-color: #fffdf9;
   --modal-overlay-color: rgb(37 30 22 / 45%);
   --modal-text-color: var(--text-color);
   --modal-border-color: var(--card-border-color);
@@ -28,21 +28,20 @@
   --ios-separator: var(--card-border-color);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background-color: #25221e;
-    --text-color: #f4ecdd;
-    --secondary-text-color: #c4b6a4;
-    --toolbar-background: #2e2923;
-    --card-background-color: #302b25;
-    --card-border-color: #51483d;
-    --control-border-color: #8f7e68;
-    --hover-background: #40372e;
-    --accent-color: #d3ae75;
-    --accent-background: #463a2b;
-    --modal-background-color: #332d26;
-    --modal-overlay-color: rgb(15 12 9 / 75%);
-  }
+:root[data-reader-theme="dark"] {
+  color-scheme: dark;
+  --background-color: #2e2923;
+  --text-color: #fff3dc;
+  --secondary-text-color: #d9c8ae;
+  --toolbar-background: #383026;
+  --card-background-color: #3b3228;
+  --card-border-color: #5d503f;
+  --control-border-color: #a69070;
+  --hover-background: #493c2e;
+  --accent-color: #f2c47b;
+  --accent-background: #503d25;
+  --modal-background-color: #3c3329;
+  --modal-overlay-color: rgb(15 12 9 / 75%);
 }
 
 /* Apply the global styles */

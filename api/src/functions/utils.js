@@ -1,5 +1,13 @@
-const remoteResource =
-  'https://slokastorage.blob.core.windows.net/gita-app-resources';
+const mediaOrigin = 'https://media.gita-abhyasa.info';
+const legacyMediaPrefix = 'https://slokastorage.blob.core.windows.net/';
+const remoteResource = mediaOrigin + '/gita-app-resources';
+
+function usePublicMediaUrl(url) {
+  if (typeof url === 'string' && url.startsWith(legacyMediaPrefix)) {
+    return mediaOrigin + '/' + url.slice(legacyMediaPrefix.length);
+  }
+  return url;
+}
 const prapattiResource =
   'https://www.prapatti.com/slokas/sanskrit/bhagavad-giitaa/{chapter}.pdf';
 
@@ -146,6 +154,7 @@ function validateChapterId(chapterId) {
 }
 
 module.exports = {
+  usePublicMediaUrl,
   getSlokaResourceUrl,
   getSlokaGroupUrl,
   getSanskritSandhiUrl,

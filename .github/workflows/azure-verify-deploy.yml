@@ -157,10 +157,6 @@ jobs:
             exit 1
           fi
 
-      - name: Copy Static Web App Config
-        if: env.SHOULD_DEPLOY == 'true'
-        run: cp staticwebapp.config.json "$OUTPUT_LOCATION/staticwebapp.config.json"
-
       # Step 12: Upload the frontend build and API prepared by this workflow.
       - name: Deploy to Azure Static Web Apps - Production
         if: env.SHOULD_DEPLOY == 'true' && env.SWA_CLI_DEPLOY_ENV == 'production'

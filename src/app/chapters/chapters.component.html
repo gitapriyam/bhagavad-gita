@@ -1,5 +1,10 @@
 <div class="container">
   <header class="header-flex">
+    <nav class="reader-breadcrumb" aria-label="Breadcrumb">
+      <a href="/home">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Bhagavad Gita</span>
+    </nav>
     <div class="title-bar" role="toolbar" aria-label="Page controls">
           <button
             #chapterMenuButton
@@ -37,6 +42,17 @@
                 <option value="english" lang="en">English</option>
                 <option value="sanskrit" lang="sa">संस्कृतम्</option>
                 <option value="sanskrit-sandhi" lang="sa" [disabled]="!isSandhiAvailable">सन्धिविग्रह</option>
+              </select>
+              <label for="reader-appearance">Appearance</label>
+              <select
+                id="reader-appearance"
+                class="reading-mode"
+                [ngModel]="appearance"
+                (ngModelChange)="onAppearanceChange($event)"
+              >
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="system">System</option>
               </select>
               <fieldset class="text-size-settings">
                 <legend>Text size</legend>

@@ -82,7 +82,7 @@ else
     --env $ENVIRONMENT \
     --deployment-token $AZURE_STATIC_WEB_APPS_API_TOKEN \
     --app-name gita-app-rg/bhagavad-gita \
-    --swa-config-location src \
+    --swa-config-location "$OUTPUT_LOCATION" \
     --api-language node \
     --api-version 22
 fi

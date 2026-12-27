@@ -1,0 +1,129 @@
+<html>
+
+<head>
+    <title>Welcome to Narayaneeyam Abhyasa</title>
+    <meta name="description" content="">
+
+    <!-- Mobile viewport optimized -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--, maximum-scale=1.0, user-scalable=no">-->
+    <script src="../js/jquery.min.js" type="text/javascript"></script>
+    <script src="../js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="../scripts/angular.js" type="text/javascript"></script>
+    <script src="../scripts/angular-resource.js" type="text/javascript"></script>
+    <script src="../scripts/angular-cookies.js" type="text/javascript"> </script>
+    <script src="scripts/narayana.js" type="text/javascript"> </script>
+
+    <link rel="stylesheet" href="../styles/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" media="screen and (min-device-width: 320px) and (max-device-width: 479px)"
+        href="../styles/small-devices.css">
+    <link rel="stylesheet" type="text/css" media="screen and (min-device-width: 480px) and (max-device-width: 767px)"
+        href="../styles/mobile.css">
+    <link rel="stylesheet" type="text/css" media="screen and (min-device-width: 768px) and (max-device-width: 991px)"
+        href="../styles/tablet.css">
+    <link rel="stylesheet" type="text/css" media="screen and (min-device-width: 992px) and (max-device-width: 1199px)"
+        href="../styles/finer-tablet.css">
+    <link rel="stylesheet" type="text/css" media="screen and (min-device-width: 1200px)" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/bootstrap.min.css">
+</head>
+
+<body ng-app="naraApp">
+    <div class="container-fluid" id="main">
+        <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+                <li><a href="/home">Home</a></li>
+                <li class="active" aria-current="page">Narayaneeyam</li>
+            </ol>
+        </nav>
+        <div class="row">
+            <div class="row">
+                <div class="navbar navbar-default" role="navigation">
+                    <div class="container">
+                        <div id="navBarHeader" class="navbar-header" >
+                            <button id="toggleButton" type="button" class="navbar-toggle" data-toggle="offcanvas"
+                                data-target=".sidebar-nav">
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                            </button>
+                            <a class="navbar-brand" href="#">Welcome to Narayaneeyam Abhyasa</a>
+                        </div>
+                    </div>
+                </div>
+            </div <div class="row">
+            <div>
+                <div class="panel-group" id="accordion8">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a data-toggle="collapse" data-parent="#accordion10" href="#intro">
+                                    Brief Description
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="intro" class="panel-collapse collapse in">
+                            <div id="sanskrit" class="panel-body">
+                                <p>
+                                    This site provides resources for the aspirant to learn Narayaneeyam.
+                                    For sloka text in different languages please visit
+                                    <a href="https://www.prapatti.com/categories/naaraayaniiyam.php" target="_new">prapatti.com</a>.
+                                    This is a work in progress.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div>
+                <div class="panel-group" id="accordion8">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <div class="panel-collapse collapse in">
+                                    <div id="slokaDiv" class="panel-body" ng-controller="naraController as ctrl">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Name</th>
+                                                    <th scope="col">Audio</th>
+                                                    <th scope="col">Download</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr ng-repeat='dasakam in ctrl.getDasakams()'>
+                                                    <td>{{ctrl.getDasakamName(this.$index)}} </td>
+                                                    <td>
+                                                        <button id='{{"btnPlay"+ this.$index}}'
+                                                            class="btn btn-default btn-sm"
+                                                            ng-click='ctrl.playSloka(this.$index, ctrl.getSlokaAudioURL(this.$index))'>
+                                                            <span class="glyphicon glyphicon-play"></span>
+                                                            Play</button>
+                                                        <audio id='{{"audio"+ this.$index}}' style="display:none"
+                                                            hidden="true"></audio>
+                                                        <button id='{{"btnStop"+ this.$index}}' disabled
+                                                            class="btn btn-default btn-sm"
+                                                            ng-click='ctrl.stopSloka(this.$index)'>
+                                                            <span class="glyphicon glyphicon-stop"></span>
+                                                            Stop</button>
+                                                    </td>
+                                                    <td>
+                                                        <a href='{{ctrl.getSlokaAudioURL(this.$index)}}' target="_new">
+                                                            Sloka Audio
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -336,9 +336,10 @@ export class SlokaListComponent
         'currentSloka',
         this.expandedSloka.toString(),
         this.cookieLifetimeDays,
+        '/',
       );
     } else {
-      this.cookieService.delete('currentSloka');
+      this.cookieService.delete('currentSloka', '/');
     }
   }
 

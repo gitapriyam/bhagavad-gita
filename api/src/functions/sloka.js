@@ -3,6 +3,7 @@ const axios = require('axios');
 const https = require('https');
 const {
   getSlokaResourceUrl,
+  usePublicMediaUrl,
   validateChapterId,
   validateSlokaId,
 } = require('./utils.js');
@@ -50,12 +51,15 @@ async function slokaHandler(request, context) {
       httpsAgent, // Pass the keep-alive agent to axios
     });
 
-    const meaningUrl = response.data.meaning_url;
+    const meaningUrl = usePublicMediaUrl(response.data.meaning_url);
 
     const meaning = await fetchMeaningContent(meaningUrl);
 
     delete response.data.meaning_url;
     response.data.meaning = meaning;
+    if (typeof response.data === 'object' && 'audio_url' in response.data) {
+      response.data.audio_url = usePublicMediaUrl(response.data.audio_url);
+    }
 
     // Cache the response data
     let responseContent = response.data;
