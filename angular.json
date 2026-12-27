@@ -24,7 +24,17 @@
                 "input": "src/assets",
                 "output": "/assets"
               },
-              "src/assets/favicon.ico"
+              "src/assets/favicon.ico",
+              {
+                "glob": "**/*",
+                "input": "src/resource-pages",
+                "output": "/"
+              },
+              {
+                "glob": "staticwebapp.config.json",
+                "input": ".",
+                "output": "/"
+              }
             ],
             "styles": ["src/styles.css"],
             "scripts": []

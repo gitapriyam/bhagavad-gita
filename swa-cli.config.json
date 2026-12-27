@@ -3,7 +3,7 @@
     "bhagavad-gita": {
       "appLocation": "src",
       "apiLocation": "api",
-      "outputLocation": "dist/bhagavad-gita",
+      "outputLocation": "dist/bhagavad-gita/browser",
       "appBuildCommand": "npm run build",
       "run": "npm start",
       "appDevserverUrl": "http://localhost:4200",
@@ -13,7 +13,7 @@
     "development": {
       "appLocation": "src",
       "apiLocation": "api",
-      "outputLocation": "dist/bhagavad-gita",
+      "outputLocation": "dist/bhagavad-gita/browser",
       "appBuildCommand": "npm run build:dev",
       "run": "npm start",
       "appDevserverUrl": "http://localhost:4200",
@@ -23,7 +23,7 @@
     "production": {
       "appLocation": "src",
       "apiLocation": "api",
-      "outputLocation": "dist/bhagavad-gita",
+      "outputLocation": "dist/bhagavad-gita/browser",
       "appBuildCommand": "npm run build",
       "appDevserverUrl": "https://brave-hill-0370ef31e.6.azurestaticapps.net",
       "appName": "bhagavad-gita",

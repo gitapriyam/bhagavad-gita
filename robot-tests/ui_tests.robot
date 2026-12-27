@@ -4,7 +4,7 @@ Library           Collections
 Library           Browser
 
 Suite Setup       Open Browser To App
-Test Setup        Select Chapter By Index    1
+Test Setup        Open Reader And Select Chapter
 Suite Teardown    Close Browser
 
 *** Variables ***
@@ -20,6 +20,10 @@ Open Browser To App
     New Context    viewport={"width": 1280, "height": 800}
     # Opens a new browser page and navigates to the application URL specified by ${APP_URL}.
     New Page    ${APP_URL}
+
+Open Reader And Select Chapter
+    Go To    ${APP_URL.rstrip('/')}/
+    Select Chapter By Index    1
 
 # Open the mobile chapter menu only when the desktop list is hidden.
 Ensure Chapter Menu Is Open
@@ -57,6 +61,29 @@ Home Page Loads
     [Tags]    smoke
     Go To    ${APP_URL}
     Get Title    ==    Bhagavad Gita
+
+Landing Page Links To Reader And Resources
+    [Tags]    smoke
+    Go To    ${APP_URL.rstrip('/')}/home
+    Get Title    ==    Gita Abhyasa
+    Click    css=a[href="/vishnu/index.html"]
+    Get Url    ==    ${APP_URL.rstrip('/')}/vishnu/index.html
+    Wait For Elements State    text=Welcome to Vishnu SahasraNamam    visible
+    Click    css=nav[aria-label="Breadcrumb"] a
+    Get Url    ==    ${APP_URL.rstrip('/')}/home
+    Click    css=a[href="/narayana/index.html"]
+    Get Url    ==    ${APP_URL.rstrip('/')}/narayana/index.html
+    Wait For Elements State    text=Welcome to Narayaneeyam Abhyasa    visible
+    Click    css=nav[aria-label="Breadcrumb"] a
+    Get Url    ==    ${APP_URL.rstrip('/')}/home
+    Get Text    css=a.reader-link    ==    Bhagavad Gita
+    Click    css=a.reader-link
+    Get Url    ==    ${APP_URL.rstrip('/')}/gita
+    Wait For Elements State    css=#reading-heading    visible
+    Reload
+    Wait For Elements State    css=#reading-heading    visible
+    Click    css=header nav[aria-label="Breadcrumb"] a
+    Get Url    ==    ${APP_URL.rstrip('/')}/home
 
 Chapter List Is Visible
     [Documentation]    Verifies that the chapter list is visible on the user interface.
@@ -106,6 +133,6 @@ Sloka Cookie Is Used On Reload
 Chapter URL Resources Are Valid
     [Tags]    smoke
     Click    css=.chapter-downloads summary
-    Validate Chapter Resource Link    Download audio        slokastorage
-    Validate Chapter Resource Link    Download PDF          slokastorage
+    Validate Chapter Resource Link    Download audio        https://media.gita-abhyasa.info/
+    Validate Chapter Resource Link    Download PDF          https://media.gita-abhyasa.info/
     Validate Chapter Resource Link    Download Tamil PDF    tamil.pdf

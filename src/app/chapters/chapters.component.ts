@@ -28,6 +28,7 @@ import { SearchResultsComponent } from '../search-results/search-results.compone
 import { SandhiReaderComponent } from '../sandhi-reader/sandhi-reader.component';
 
 type ReadingMode = 'english' | 'sanskrit' | 'sanskrit-sandhi';
+type ReaderAppearance = 'light' | 'dark' | 'system';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -64,6 +65,8 @@ export class ChaptersComponent implements OnInit, OnDestroy {
   windowWidth: number = 0;
   slokaId: number = 0;
   readingMode: ReadingMode = 'english';
+  appearance: ReaderAppearance = 'light';
+  private systemAppearance?: MediaQueryList;
   fontSize: number = 16;
   chapterAudioSrc: string = '';
   chapterResource: string = '';
@@ -104,6 +107,13 @@ export class ChaptersComponent implements OnInit, OnDestroy {
       this.cookieService.get('showSanskrit') === 'true' ? 'sanskrit' : 'english';
     this.saveLanguagePreference();
     if (isPlatformBrowser(this.platformId)) {
+      const savedAppearance = this.cookieService.get('readerAppearance');
+      if (savedAppearance === 'dark' || savedAppearance === 'system') {
+        this.appearance = savedAppearance;
+      }
+      this.systemAppearance = window.matchMedia?.('(prefers-color-scheme: dark)');
+      this.systemAppearance?.addEventListener('change', this.applyAppearance);
+      this.applyAppearance();
       this.windowWidth = window.innerWidth;
       this.showSlokas(this.chapters[this.chapterId]);
       this.adjustChapterView(this.windowWidth);
@@ -114,8 +124,21 @@ export class ChaptersComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.systemAppearance?.removeEventListener('change', this.applyAppearance);
     this.jumpTracking?.abort();
   }
+
+  onAppearanceChange(appearance: ReaderAppearance): void {
+    this.appearance = appearance;
+    this.cookieService.set('readerAppearance', appearance, 365, '/');
+    this.applyAppearance();
+  }
+
+  private applyAppearance = (): void => {
+    const dark = this.appearance === 'dark' ||
+      (this.appearance === 'system' && this.systemAppearance?.matches);
+    document.documentElement.dataset['readerTheme'] = dark ? 'dark' : 'light';
+  };
 
   private setChapterName(chapter: any): void {
     this.chapterName = this.utilityService.getChapterName(
@@ -171,7 +194,7 @@ export class ChaptersComponent implements OnInit, OnDestroy {
   showSlokas(chapter: any): void {
     this.jumpTracking?.abort();
     this.chapterId = chapter.id;
-    this.cookieService.set('currentChapter', this.chapterId.toString(), 30);
+    this.cookieService.set('currentChapter', this.chapterId.toString(), 30, '/');
     this.chapterName = this.showSanskrit ? chapter.sanskrit : chapter.english;
     this.slokaCount = chapter.slokaCount;
     this.verseNumbers = Array.from({ length: this.slokaCount }, (_, index) => index + 1);
@@ -306,7 +329,7 @@ export class ChaptersComponent implements OnInit, OnDestroy {
   }
 
   private saveLanguagePreference(): void {
-    this.cookieService.set('showSanskrit', this.showSanskrit.toString(), 30);
+    this.cookieService.set('showSanskrit', this.showSanskrit.toString(), 30, '/');
   }
 
   get showSanskrit(): boolean {

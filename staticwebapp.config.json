@@ -1,6 +1,13 @@
 {
+    "routes": [
+        {"route": "/vishnu", "rewrite": "/vishnu/index.html"},
+        {"route": "/vishnu/", "rewrite": "/vishnu/index.html"},
+        {"route": "/narayana", "rewrite": "/narayana/index.html"},
+        {"route": "/narayana/", "rewrite": "/narayana/index.html"}
+    ],
     "navigationFallback": {
-        "rewrite": "/index.html"
+        "rewrite": "/index.html",
+        "exclude": ["/api/*", "/assets/*"]
     },
     "platform": {
         "apiRuntime": "node:22"
