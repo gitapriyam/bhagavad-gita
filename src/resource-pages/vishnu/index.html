@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vishnu Sahasranamam | Gita Abhyasa</title>
+    <link rel="icon" href="/assets/favicon.ico">
+    <script src="/assets/site-appearance.js"></script>
+    <link rel="stylesheet" href="/styles/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/site-theme.css">
+    <link rel="stylesheet" href="/assets/resource-pages.css">
+    <script defer src="/js/jquery.min.js"></script>
+    <script defer src="/js/bootstrap.min.js"></script>
+    <script defer src="/vishnu/scripts/vishnu.js"></script>
+</head>
+<body class="resource-page">
+    <header class="resource-toolbar">
+        <nav class="site-breadcrumb" aria-label="Breadcrumb">
+            <a href="/home">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Vishnu Sahasranamam</span>
+        </nav>
+    </header>
+    <main class="resource-content">
+        <h1 class="site-title">Vishnu Sahasranamam</h1>
+        <div class="row">
+            <div>
+                <div class="panel-group" id="accordion8">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <h4 class="panel-title">
+                                <a data-toggle="collapse" data-parent="#accordion10" href="#intro">
+                                    Brief description
+                                </a>
+                            </h4>
+                        </div>
+                        <div id="intro" class="panel-collapse collapse in">
+                            <div id="sanskrit" class="panel-body">
+                                <p>
+                                    This site provides resources for the aspirant to learn Vishnu SahasraNamam.
+                                    We provide annotated sloka text sourced from <a
+                                        href="https://www.prapatti.com">Prapatti</a>
+                                    Additionally, we also provide recorded audio for the aspirant to learn this
+                                    stottram.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="panel-group" id="accordion9">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">
+                            <a data-toggle="collapse" data-parent="#accordion11" href="#purva-bhaga">
+                                Purva Bhaga
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="purva-bhaga" class="panel-collapse collapse">
+                        <div class="panel-body">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Document</th>
+                                        <th>Audio</th>
+                                        <th>Download</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <a href="https://media.gita-abhyasa.info/vishnuresources/purva-bhaga.pdf"
+                                                target="_sloka">Sloka
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <button id='purva-bhaga-play' class="btn btn-default btn-sm"
+                                                onclick="playAudio('purva-bhaga')">
+                                                <span class="glyphicon glyphicon-play"></span>
+                                                Play</button>
+                                            <audio id='purva-bhaga-audio' style="display:none" hidden="true"></audio>
+                                            <button id='purva-bhaga-stop' disabled class="btn btn-default btn-sm"
+                                                onclick="stopAudio('purva-bhaga')">
+                                                <span class="glyphicon glyphicon-stop"></span>
+                                                Stop</button>
+                                        </td>
+                                        <td>
+                                            <a href="https://media.gita-abhyasa.info/vishnuresources/purva-bhaga.mp3"
+                                                target="_audio">
+                                                MP3
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="panel-group" id="accordion13">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">
+                            <a data-toggle="collapse" data-parent="#accordion15" href="#sahasra">
+                                Sahasra Namam
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="sahasra" class="panel-collapse collapse in">
+                        <div class="panel-body">
+
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Document</th>
+                                        <th>Sloka</th>
+                                        <th>Audio</th>
+                                        <th>Download</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td rowspan="9">
+                                            <a href="https://media.gita-abhyasa.info/vishnuresources/sahasra-nama.pdf"
+                                                target="_sloka">Sloka</a>
+
+                                        </td>
+                                        <td>
+                                            Sloka 01-12
+                                        </td>
+                                        <td>
+                                            <button id='vs-01-12-play' class="btn btn-default btn-sm"
+                                                onclick="playAudio('vs-01-12')">
+                                                <span class="glyphicon glyphicon-play"></span>
+                                                Play</button>
+                                            <audio id='vs-01-12-audio' style="display:none" hidden="true"></audio>
+                                            <button id='vs-01-12-stop' disabled class="btn btn-default btn-sm"
+                                                onclick="stopAudio('vs-01-12')">
+                                                <span class="glyphicon glyphicon-stop"></span>
+                                                Stop</button>
+                                        </td>
+                                        <td>
+                                            <a href="https://media.gita-abhyasa.info/vishnuresources/vs-01-12.mp3"
+                                                target="_audio">
+                                                MP3
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Sloka 13-24
+                                        </td>
+                                        <td>
+                                            <button id='vs-13-24-play' class="btn btn-default btn-sm"
+                                                onclick="playAudio('vs-13-24')">
+                                                <span class="glyphicon glyphicon-play"></span>
+                                                Play</button>
+                                            <audio id='vs-13-24-audio' style="display:none" hidden="true"></audio>
+                                            <button id='vs-13-24-stop' disabled class="btn btn-default btn-sm"
+                                                onclick="stopAudio('vs-13-24')">
+                                                <span class="glyphicon glyphicon-stop"></span>
+                                                Stop</button>
+                                        </td>
+                                        <td>
+                                            <a href="https://media.gita-abhyasa.info/vishnuresources/vs-13-24.mp3"
+                                                target="_audio">
+                                                MP3
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Sloka 25-36
+                                        </td>
+                                        <td>
+                                            <button id='vs-25-36-play' class="btn btn-default btn-sm"
+                                                onclick="playAudio('vs-25-36')">
+                                                <span class="glyphicon glyphicon-play"></span>
+                                                Play</button>
+                                            <audio id='vs-25-36-audio' style="display:none" hidden="true"></audio>
+                                            <button id='vs-25-36-stop' disabled class="btn btn-default btn-sm"
+                                                onclick="stopAudio('vs-25-36')">
+                                                <span class="glyphicon glyphicon-stop"></span>
+                                                Stop</button>
+                                        </td>
+                                        <td>
+                                            <a href="https://media.gita-abhyasa.info/vishnuresources/vs-25-36.mp3"
+                                                target="_audio">
+                                                MP3
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Sloka 37-48
+                                        </td>
+                                        <td>
+                                            <button id='vs-37-48-play' class="btn btn-default btn-sm"
+                                                onclick="playAudio('vs-37-48')">
+                                                <span class="glyphicon glyphicon-play"></span>
+                                                Play</button>
+                                            <audio id='vs-37-48-audio' style="display:none" hidden="true"></audio>
+                                            <button id='vs-37-48-stop' disabled class="btn btn-default btn-sm"
+                                                onclick="stopAudio('vs-37-48')">
+                                                <span class="glyphicon glyphicon-stop"></span>
+                                                Stop</button>
+                                        </td>
+                                        <td>
+                                            <a href="https://media.gita-abhyasa.info/vishnuresources/vs-37-48.mp3"
+                                                target="_audio">
+                                                MP3
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Sloka 49-60
+                                        </td>
+                                        <td>
+                                            <button id='vs-49-60-play' class="btn btn-default btn-sm"
+                                                onclick="playAudio('vs-49-60')">
+                                                <span class="glyphicon glyphicon-play"></span>
+                                                Play</button>
+                                            <audio id='vs-49-60-audio' style="display:none" hidden="true"></audio>
+                                            <button id='vs-49-60-stop' disabled class="btn btn-default btn-sm"
+                                                onclick="stopAudio('vs-49-60')">
+                                                <span class="glyphicon glyphicon-stop"></span>
+                                                Stop</button>
+                                        </td>
+                                        <td>
+                                            <a href="https://media.gita-abhyasa.info/vishnuresources/vs-49-60.mp3"
+                                                target="_audio">
+                                                MP3
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Sloka 61-72
+                                        </td>
+                                        <td>
+                                            <button id='vs-61-72-play' class="btn btn-default btn-sm"
+                                                onclick="playAudio('vs-61-72')">
+                                                <span class="glyphicon glyphicon-play"></span>
+                                                Play</button>
+                                            <audio id='vs-61-72-audio' style="display:none" hidden="true"></audio>
+                                            <button id='vs-61-72-stop' disabled class="btn btn-default btn-sm"
+                                                onclick="stopAudio('vs-61-72')">
+                                                <span class="glyphicon glyphicon-stop"></span>
+                                                Stop</button>
+                                        </td>
+                                        <td>
+                                            <a href="https://media.gita-abhyasa.info/vishnuresources/vs-61-72.mp3"
+                                                target="_audio">
+                                                MP3
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Sloka 73-84
+                                        </td>
+                                        <td>
+                                            <button id='vs-73-84-play' class="btn btn-default btn-sm"
+                                                onclick="playAudio('vs-73-84')">
+                                                <span class="glyphicon glyphicon-play"></span>
+                                                Play</button>
+                                            <audio id='vs-73-84-audio' style="display:none" hidden="true"></audio>
+                                            <button id='vs-73-84-stop' disabled class="btn btn-default btn-sm"
+                                                onclick="stopAudio('vs-73-84')">
+                                                <span class="glyphicon glyphicon-stop"></span>
+                                                Stop</button>
+                                        </td>
+                                        <td>
+                                            <a href="https://media.gita-abhyasa.info/vishnuresources/vs-73-84.mp3"
+                                                target="_audio">
+                                                MP3
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Sloka 85-96
+                                        </td>
+                                        <td>
+                                            <button id='vs-85-96-play' class="btn btn-default btn-sm"
+                                                onclick="playAudio('vs-85-96')">
+                                                <span class="glyphicon glyphicon-play"></span>
+                                                Play</button>
+                                            <audio id='vs-85-96-audio' style="display:none" hidden="true"></audio>
+                                            <button id='vs-85-96-stop' disabled class="btn btn-default btn-sm"
+                                                onclick="stopAudio('vs-85-96')">
+                                                <span class="glyphicon glyphicon-stop"></span>
+                                                Stop</button>
+                                        </td>
+                                        <td>
+                                            <a href="https://media.gita-abhyasa.info/vishnuresources/vs-85-96.mp3"
+                                                target="_audio">
+                                                MP3
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            Sloka 97-108
+                                        </td>
+                                        <td>
+                                            <button id='vs-97-108-play' class="btn btn-default btn-sm"
+                                                onclick="playAudio('vs-97-108')">
+                                                <span class="glyphicon glyphicon-play"></span>
+                                                Play</button>
+                                            <audio id='vs-97-108-audio' style="display:none" hidden="true"></audio>
+                                            <button id='vs-97-108-stop' disabled class="btn btn-default btn-sm"
+                                                onclick="stopAudio('vs-97-108')">
+                                                <span class="glyphicon glyphicon-stop"></span>
+                                                Stop</button>
+                                        </td>
+                                        <td>
+                                            <a href="https://media.gita-abhyasa.info/vishnuresources/vs-97-108.mp3"
+                                                target="_audio">
+                                                MP3
+                                            </a>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="panel panel-default">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title">
+                            <a data-toggle="collapse" data-parent="#accordion1" href="#phala">
+                                Phala Sruthi
+                            </a>
+                        </h4>
+                    </div>
+                    <div id="phala" class="panel-collapse collapse">
+                        <div class="panel-body">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Document</th>
+                                        <th>Audio</th>
+                                        <th>Download</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <a href="https://media.gita-abhyasa.info/vishnuresources/phala-sruthi.pdf"
+                                                target="_sloka">Sloka
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <button id='phala-sruthi-play' class="btn btn-default btn-sm"
+                                                onclick="playAudio('phala-sruthi')">
+                                                <span class="glyphicon glyphicon-play"></span>
+                                                Play</button>
+                                            <audio id='phala-sruthi-audio' style="display:none" hidden="true"></audio>
+                                            <button id='phala-sruthi-stop' disabled class="btn btn-default btn-sm"
+                                                onclick="stopAudio('phala-sruthi')">
+                                                <span class="glyphicon glyphicon-stop"></span>
+                                                Stop</button>
+                                        </td>
+                                        <td>
+                                            <a href="https://media.gita-abhyasa.info/vishnuresources/phala-sruthi.mp3"
+                                                target="_audio">
+                                                MP3
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

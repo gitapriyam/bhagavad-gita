@@ -1,0 +1,52 @@
+.landing {
+  max-inline-size: 42rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 8vw, 5rem) 1.25rem;
+  line-height: 1.6;
+}
+
+details {
+  padding: 1rem 0;
+  border-block-start: 1px solid var(--card-border-color);
+}
+
+summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+p {
+  margin-block: 0.75rem 0;
+  color: var(--secondary-text-color);
+}
+
+ul {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  display: block;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--card-border-color);
+  border-radius: 0.5rem;
+  color: var(--accent-color);
+}
+
+.reader-link {
+  background: var(--accent-background);
+  font-weight: 700;
+}
+
+a:hover {
+  background: var(--hover-background);
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}

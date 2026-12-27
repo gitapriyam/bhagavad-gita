@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Narayaneeyam | Gita Abhyasa</title>
+    <link rel="icon" href="/assets/favicon.ico">
+    <script src="/assets/site-appearance.js"></script>
+    <link rel="stylesheet" href="/styles/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/site-theme.css">
+    <link rel="stylesheet" href="/assets/resource-pages.css">
+    <script defer src="/js/jquery.min.js"></script>
+    <script defer src="/js/bootstrap.min.js"></script>
+    <script defer src="/scripts/angular.js"></script>
+    <script defer src="/scripts/angular-resource.js"></script>
+    <script defer src="/scripts/angular-cookies.js"></script>
+    <script defer src="/narayana/scripts/narayana.js"></script>
+</head>
+<body class="resource-page" ng-app="naraApp">
+    <header class="resource-toolbar">
+        <nav class="site-breadcrumb" aria-label="Breadcrumb">
+            <a href="/home">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Narayaneeyam</span>
+        </nav>
+    </header>
+    <main class="resource-content">
+        <h1 class="site-title">Narayaneeyam</h1>
+        <details id="intro" open>
+            <summary>Brief description</summary>
+            <p>Explore resources for learning Narayaneeyam. For sloka text in different languages, visit
+                <a href="https://www.prapatti.com/categories/naaraayaniiyam.php" target="_new">Prapatti</a>.
+                This is a work in progress.
+            </p>
+        </details>
+        <section id="slokaDiv" ng-controller="naraController as ctrl" aria-labelledby="recitations-heading">
+            <h2 id="recitations-heading">Recitations</h2>
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Audio</th>
+                        <th scope="col">Download</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat='dasakam in ctrl.getDasakams() track by $index'>
+                        <td>{{ctrl.getDasakamName($index)}} </td>
+                        <td>
+                            <button id='{{"btnPlay"+ $index}}'
+                                class="btn btn-default btn-sm"
+                                ng-click='ctrl.playSloka($index, ctrl.getSlokaAudioURL($index))'>
+                                <span class="glyphicon glyphicon-play"></span>
+                                Play</button>
+                            <audio id='{{"audio"+ $index}}' style="display:none"
+                                hidden="true"></audio>
+                            <button id='{{"btnStop"+ $index}}' disabled
+                                class="btn btn-default btn-sm"
+                                ng-click='ctrl.stopSloka($index)'>
+                                <span class="glyphicon glyphicon-stop"></span>
+                                Stop</button>
+                        </td>
+                        <td>
+                            <a ng-href='{{ctrl.getSlokaAudioURL($index)}}' target="_new">
+                                MP3
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

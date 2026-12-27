@@ -731,11 +731,15 @@ header {
 
 /* Share the toolbar offset with the content and chapter menu. */
 :host {
-  --page-toolbar-height: calc(58px + env(safe-area-inset-top, 0px));
+  --breadcrumb-row-height: 30px;
+  --page-toolbar-height: calc(58px + var(--breadcrumb-row-height) + env(safe-area-inset-top, 0px));
 }
 
 /* iOS-style page toolbar. */
 .header-flex {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
   box-sizing: border-box;
   position: fixed;
   top: 0;
@@ -1164,7 +1168,7 @@ header {
 
 @media (max-width: 500px) {
   :host {
-    --page-toolbar-height: calc(94px + env(safe-area-inset-top, 0px));
+    --page-toolbar-height: calc(94px + var(--breadcrumb-row-height) + env(safe-area-inset-top, 0px));
   }
 
   .header-flex .title-bar {
@@ -1182,5 +1186,27 @@ header {
   .version-control {
     width: 24px;
     min-width: 24px;
+  }
+}
+
+.reader-breadcrumb {
+  min-block-size: var(--breadcrumb-row-height);
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  :host {
+    --breadcrumb-row-height: 0px;
+  }
+
+  .header-flex {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .header-flex .title-bar {
+    flex: 1;
+    min-width: 0;
   }
 }

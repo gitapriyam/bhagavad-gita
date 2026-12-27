@@ -5,6 +5,7 @@ module.exports = {
     testEnvironment: 'jest-preset-angular/build/environments/jest-jsdom-env',
   }),
   setupFilesAfterEnv: ['<rootDir>/setup-jest.ts'],
+  roots: ['<rootDir>/src', '<rootDir>/tests'],
   testMatch: ['**/tests/**/+(*.)+(spec).+(ts)'],
   moduleNameMapper: {
     '^@app/(.*)$': '<rootDir>/src/app/$1',

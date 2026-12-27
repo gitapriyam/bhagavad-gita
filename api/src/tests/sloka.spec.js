@@ -7,6 +7,7 @@ const { slokaHandler: handler } = require('../functions/sloka.js');
 // Mock axios and utility functions
 jest.mock('axios');
 jest.mock('../functions/utils.js', () => ({
+  ...jest.requireActual('../functions/utils.js'),
   getSlokaResourceUrl: jest.fn(),
   validateChapterId: jest.fn(),
   validateSlokaId: jest.fn(),
@@ -82,6 +83,35 @@ describe('sloka Azure Function', () => {
     expect(result.status).toBe(200);
     expect(result.headers['Content-Type']).toBe('application/json');
     expect(responseBody).toEqual('Sloka Content');
+  });
+
+  it('uses the vanity host for audio and meaning URLs embedded in older verse data', async () => {
+    utils.validateChapterId.mockImplementation(() => {});
+    utils.validateSlokaId.mockImplementation(() => {});
+    utils.getSlokaResourceUrl.mockReturnValue(
+      'https://media.gita-abhyasa.info/gita-app-resources/english/chapter-01/sloka_01.json',
+    );
+    const oldBase = 'https://slokastorage.blob.core.windows.net/gita-app-resources';
+    const newBase = 'https://media.gita-abhyasa.info/gita-app-resources';
+    const audioPath = '/common/audio/chapter-01/01.mp3';
+    const meaningPath = '/english/chapter-01/meaning_01.txt';
+    axios.get
+      .mockResolvedValueOnce({
+        data: { audio_url: oldBase + audioPath, meaning_url: oldBase + meaningPath },
+      })
+      .mockResolvedValueOnce({ status: 200, data: 'Verse meaning' });
+
+    const result = await handler({
+      params: { chapterId: 1, slokaIndex: 1 },
+      query: new Map([['content', 'english']]),
+    }, context);
+
+    expect(result.status).toBe(200);
+    expect(JSON.parse(result.body)).toEqual({
+      audio_url: newBase + audioPath,
+      meaning: 'Verse meaning',
+    });
+    expect(axios.get).toHaveBeenNthCalledWith(2, newBase + meaningPath, expect.any(Object));
   });
 
   it('should return cached response if available', async () => {
