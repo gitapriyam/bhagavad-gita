@@ -1190,19 +1190,8 @@ header {
 }
 
 .reader-breadcrumb {
-  display: flex;
-  gap: 0.55rem;
   min-block-size: var(--breadcrumb-row-height);
-  align-items: center;
   white-space: nowrap;
-  font-size: 0.875rem;
-  color: var(--secondary-text-color);
-}
-
-.reader-breadcrumb a {
-  color: var(--accent-color);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
 }
 
 @media (min-width: 768px) {
